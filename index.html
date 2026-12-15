@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Cruce del estado predial del contratista (frentes de obra) con los permisos ambientales de las ciclorrutas de la Sabana (ICCU): frentes liberados y en revisión con y sin restricción ambiental.">
-<title>Cruce predial y ambiental</title>
+<meta name="description" content="Cruce del estado predial (frentes del contratista o matriz de interventoría) con los permisos ambientales de las ciclorrutas de la Sabana (ICCU): frentes liberados y en revisión con y sin restricción ambiental.">
+<title>Cruce predial vs ambiental</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap">
@@ -38,7 +38,6 @@
   .sitio-fuente.corte { border-color: color-mix(in srgb, var(--color-warn) 60%, var(--color-border-line)); color: var(--color-fg); }
   .sitio-pie { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--color-border-line); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   #cruce { margin-top: 0 !important; }
-  #cx-fuente { display: none; }   /* en esta página el estado de las dos fuentes va en una sola línea arriba */
   #cruce h1 { font-family: var(--font-anthropic-serif); font-weight: 500; font-size: clamp(24px, 4vw, 32px); line-height: 1.15; margin: 0 0 6px; }
   .dash-select { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background-color: var(--color-panel);
                  border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: 6px 10px; min-width: 0; max-width: 100%; }
@@ -282,7 +281,7 @@ window.__CARGA = (async () => {
 <body>
 <main class="sitio">
 <p class="sitio-volver"><a href="https://dacortesn.github.io/">← Tableros de seguimiento</a></p>
-<p class="sitio-fuente" id="fuente" role="status">Leyendo la hoja de frentes de obra y los permisos ambientales…</p>
+<p class="sitio-fuente" id="fuente" role="status">Leyendo los permisos ambientales…</p>
 <!-- Sección «Cruce con el estado predial del contratista» del tablero ambiental. construir_sitio.ps1 la inserta antes de «Vigencia de los permisos».
      Usa lo que la página ya leyó en vivo: los permisos (window.__CARGA → __DATOS.permisos) y la hoja FRENTES DE OBRA del contratista
      (window.__CARGA_FRENTES → __DATOS.tramos). -->
@@ -350,52 +349,61 @@ window.__CARGA = (async () => {
 </style>
 
 <section id="cruce" aria-labelledby="cx-titulo">
-  <h1 id="cx-titulo">Cruce predial y ambiental · Ciclorrutas Sabana</h1>
-  <p class="cx-lede">Los frentes de obra que en la hoja del contratista están <strong>liberados</strong> o <strong>entregados en revisión</strong>, junto a su estado ambiental: si algún permiso pendiente, vencido o con restricción cae sobre ellos por abscisa. Los que están sin liberar o no viables se muestran atenuados.</p>
-  <p class="cx-fuente" id="cx-fuente" role="status">Leyendo la hoja de frentes de obra…</p>
+  <h1 id="cx-titulo">Cruce predial vs ambiental · Ciclorrutas Sabana</h1>
+  <p class="cx-lede">Los tramos que en el seguimiento predial están <strong>liberados</strong> o <strong>en revisión</strong>, junto a su estado ambiental: si algún permiso pendiente, vencido o con restricción cae sobre ellos por abscisa. Los que están sin liberar o no viables se muestran atenuados. Elija si el estado predial sale de la hoja de frentes del contratista o de la matriz de restricciones de interventoría.</p>
+  <p class="cx-fuente" id="cx-fuente" role="status">Leyendo el estado predial…</p>
   <div class="cx-filtros">
+    <label>Fuente predial <select class="dash-select" id="cx-src">
+      <option value="contratista">Contratista · hoja FRENTES DE OBRA</option>
+      <option value="interventoria">Interventoría · MATRIZ RESTRICCIONES</option>
+    </select></label>
     <label>Tramo <select class="dash-select" id="cx-tramo"></select></label>
     <label>Condición <select class="dash-select" id="cx-clase"></select></label>
   </div>
   <div class="cx-tabla2" id="cx-kpis"></div>
 
   <h3>Mapa del cruce</h3>
-  <p class="cx-nota">Los tramos liberados y en revisión se colorean según su estado ambiental; los que siguen sin liberar van en una línea delgada atenuada. Toque un tramo para ver sus frentes de obra y los permisos que lo afectan. El abscisado aparece al acercar. El botón de ubicación, debajo del zoom, lo sitúa en el mapa y le dice la abscisa y la condición del tramo donde está; la ubicación se calcula en su dispositivo y no se envía a ningún servidor.</p>
+  <p class="cx-nota">Los tramos liberados y en revisión se colorean según su estado ambiental; los que siguen sin liberar van en una línea delgada atenuada. Toque un tramo para ver sus frentes o sectores y los permisos que lo afectan. El abscisado aparece al acercar. El botón de ubicación, debajo del zoom, lo sitúa en el mapa y le dice la abscisa y la condición del tramo donde está; la ubicación se calcula en su dispositivo y no se envía a ningún servidor.</p>
   <div class="cx-card">
     <div class="cx-mapa" id="cx-mapa" role="region" aria-label="Mapa del cruce predial y ambiental"></div>
     <div class="cx-leyenda" id="cx-leyenda"></div>
   </div>
 
   <h3>Longitud por tramo</h3>
-  <p class="cx-nota">Metros de cada corredor según su condición. Cada metro cuenta una vez aunque varios frentes se traslapen.</p>
+  <p class="cx-nota">Metros de cada corredor según su condición. Cada metro cuenta una vez aunque varios frentes o sectores se traslapen.</p>
   <div class="cx-card"><div class="cx-barras" id="cx-barras"></div></div>
 
   <h3>Tramos liberados y en revisión, con su estado ambiental</h3>
   <p class="cx-nota">Primero los que no tienen restricción ambiental (liberados y luego en revisión), después los que sí. Toque una fila para verla en el mapa.</p>
-  <div class="cx-card cx-wrap"><table><thead><tr><th>Tramo</th><th>Frente</th><th>Abscisas</th><th style="text-align:right">Longitud</th><th>Estado predial</th><th>Estado ambiental</th></tr></thead><tbody id="cx-tb1"></tbody></table></div>
+  <div class="cx-card cx-wrap"><table><thead><tr><th>Tramo</th><th>Frente / sector</th><th>Abscisas</th><th style="text-align:right">Longitud</th><th>Estado predial</th><th>Estado ambiental</th></tr></thead><tbody id="cx-tb1"></tbody></table></div>
 
   <h3>Tramos sin liberar o no viables</h3>
-  <p class="cx-nota">Con la observación social del contratista y su estado ambiental como referencia.</p>
-  <div class="cx-card cx-wrap"><table><thead><tr><th>Tramo</th><th>Frente</th><th>Abscisas</th><th style="text-align:right">Longitud</th><th>Estado predial</th><th>Estado ambiental</th></tr></thead><tbody id="cx-tb2"></tbody></table></div>
+  <p class="cx-nota">Con lo que falta para liberarlos según la fuente predial elegida y su estado ambiental como referencia.</p>
+  <div class="cx-card cx-wrap"><table><thead><tr><th>Tramo</th><th>Frente / sector</th><th>Abscisas</th><th style="text-align:right">Longitud</th><th>Estado predial</th><th>Estado ambiental</th></tr></thead><tbody id="cx-tb2"></tbody></table></div>
 
   <div class="cx-aviso" id="cx-sinubic" hidden></div>
 
   <h3>Cómo se arma el cruce</h3>
   <ul class="cx-metodo">
-    <li><strong>Predial:</strong> hoja «FRENTES DE OBRA 2026» del contratista, la misma de su tablero de estado predial, leída en vivo. El estado se agrupa en <em>liberado</em> («Liberado en ejecución» y «Ejecutado»), <em>en revisión</em> («Entregado – en revisión»), y <em>sin liberar o no viable</em>.</li>
-    <li><strong>Ambiental:</strong> los mismos permisos de este tablero. Un permiso restringe si está en trámite (aún sin otorgar), vencido sin ejecutar o «con restricción para la ejecución».</li>
-    <li><strong>Cruce:</strong> cada corredor se recorre por abscisa y se parte donde empieza o termina un frente o un permiso. Si varios frentes se traslapan, ese pedazo toma el estado más atrasado. Un permiso de un solo punto (por ejemplo, un puente) ocupa 25 m a cada lado; uno que dice «final de tramo» llega hasta el final.</li>
-    <li>Siberia – Cota (tramo 4) no tiene hoja de permisos ambientales. Los subtramos A y B de Los Puentes (tramo 10) no se dibujan en este mapa porque no tienen eje en el KML; aparecen en las tablas.</li>
+    <li><strong>Predial, dos fuentes a elegir, ambas leídas en vivo:</strong> la hoja «FRENTES DE OBRA 2026» del contratista (la de su tablero de estado predial) o la «MATRIZ RESTRICCIONES» de interventoría. El estado se agrupa en <em>liberado</em> («Liberado», «Liberado en ejecución» y «Ejecutado»), <em>en revisión</em> («Entregado – en revisión» o «En revisión»), y <em>sin liberar o no viable</em>.</li>
+    <li><strong>Ambiental:</strong> los permisos del archivo más reciente de la carpeta de seguimiento. Un permiso restringe si está en trámite (aún sin otorgar), vencido sin ejecutar o «con restricción para la ejecución».</li>
+    <li><strong>Cruce:</strong> cada corredor se recorre por abscisa y se parte donde empieza o termina un frente, un sector o un permiso. Si varios se traslapan, ese pedazo toma el estado más atrasado. Un permiso de un solo punto (por ejemplo, un puente) ocupa 25 m a cada lado; uno que dice «final de tramo» llega hasta el final.</li>
+    <li>Siberia – Cota (tramo 4) no tiene hoja de permisos ambientales. El tramo 10 (Los Puentes) no se dibuja en este mapa porque no tiene eje en el KML y sus subtramos tienen cada uno su propio K0; aparece en las tablas.</li>
   </ul>
 </section>
 
+<script id="cx-matriz-corte" type="application/json">"ID,FECHA DE ENVIO,TRAMO,SECTOR / PREDIO,RT,ABSCISA INICIAL,ABSCISA FINAL,LONGITUD (m),ESTADO DE LIBERACIÓN,PRIORITARIO,AMBIENTAL,OBSERVACIÓN AMBIENTAL,SOCIAL / PREDIAL,OBSERVACIÓN SOCIAL / PREDIAL,CONTRATISTA,% AVANCE,RESTRICCIÓN / INTERFERENCIA PRINCIPAL,ACCIÓN / HITO PARA LIBERACIÓN,RESPONSABLE,FECHA COMPROMISO,SEMÁFORO,DÍAS PARA COMPROMISO,OBSERVACIONES GERENCIALES,,,,,,,,,,,,,,,,,,,,,\r\n1,,TRAMO 10 LOS PUENTES - MOSQUERA,LAUREL ,,\"K0+000,00\",\"K1+790,00\",\"1790,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,,,LIBERADO EN EJECUCION,,EJECUTADO,,SIN LIBERAR,,LIBERADO,,EN REVISION ,,NO VIABLE,\r\n2,,TRAMO 10 LOS PUENTES - MOSQUERA,QUINTAS DE CERREZUELA ,,\"K0+000,00\",\"K0+070,00\",\"70,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMOS,LONGITUD (m),LIBERADO EN EJECUCION,% LIBERADO EN EJECUCIÓN,EJECUTADO,% EJECUTADO,SIN LIBERAR,%SIN LIBERAR,LIBERADO,% LIBERADO,EN REVISION ,% EN REVISIÓN ,NO VIABLE,% NO VIABLE \r\n3,,TRAMO 10 LOS PUENTES - MOSQUERA,PUENTE PEATONAL,,\"K0+102,00\",\"K0+250,00\",\"148,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMO 5 SIBERIA - FUNZA,\"6751,3\",\"824,6\",\"12,2%\",0,\"0,0%\",\"4188,5\",\"62,0%\",0,\"0,0%\",\"1436,93\",\"21,3%\",310,\"4,6%\"\r\n4,,TRAMO 10 LOS PUENTES - MOSQUERA,PUENTE PEATONAL,,\"K0+330,00\",\"K0+377,00\",\"47,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMO 6 MOSQUERA - FUNZA ,550,550,\"100,0%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\"\r\n5,,TRAMO 10 LOS PUENTES - MOSQUERA,PTAR,,\"K0+385,00\",\"K0+472,00\",\"87,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMO 7 MOSQUERA - MADRID,4015,0,\"0,0%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\",4139,\"103,1%\",0,\"0,0%\"\r\n6,,TRAMO 10 LOS PUENTES - MOSQUERA,EAMOS,,\"K0+480,00\",\"K0+676,00\",\"196,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMO 8 FACATATIVA - EL ROSAL,5375,\"2194,98\",\"40,8%\",309,\"5,7%\",\"1654,88\",\"30,8%\",0,\"0,0%\",\"4694,26\",\"87,3%\",0,\"0,0%\"\r\n7,,TRAMO 10 LOS PUENTES - MOSQUERA,TOREROS,,\"K0+703,00\",\"K0+850,64\",\"147,64\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMO 9 TENJO - SIBERIA,11170,\"2111,5\",\"18,9%\",\"1474,54\",\"13,2%\",\"4581,51\",\"41,0%\",0,\"0,0%\",\"2980,69\",\"26,7%\",0,\"0,0%\"\r\n8,,TRAMO 10 LOS PUENTES - MOSQUERA,,,\"K1+822,00\",\"K1+791,86\",\"30,14\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,N/A,,,,,,VERDE,,,,,,,,,,TRAMO 10 LOS PUENTES - MOSQUERA,\"2455,5\",\"2515,78\",\"102,5%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\",0,\"0,0%\"\r\n9,,TRAMO 4 COTA - SIBERIA,,,,,,SIN LIBERAR,NO,SI,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n10,,TRAMO 4 COTA - SIBERIA,,,,,,SIN LIBERAR,NO,SI,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n11,,TRAMO 5 SIBERIA - FUNZA,1.FALTANTE SECTOR 3,,\"K0+000,00\",\"K1+920,00\",\"1920,00\",SIN LIBERAR,NO,NO,,NO,,N/A,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n12,,TRAMO 5 SIBERIA - FUNZA,S3,T5-07,\"K1+920,00\",\"K2+230,00\",\"310,00\",NO VIABLE,NO,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n13,,TRAMO 5 SIBERIA - FUNZA,3.FALTANTE SECTOR 2 ,,\"K2+230,00\",\"K3+111,40\",\"881,40\",SIN LIBERAR,NO,NO,,NO,,,,,,,,ROJO,,,,,,,SIN LIBERAR,,,,,,,,,,,,,,,,\r\n14,1-oct-26,TRAMO 5 SIBERIA - FUNZA,S2,T5-009,\"K2+905,09\",\"K2+984,84\",\"79,75\",EN REVISION ,NO,SI,APROVECHAMIENTO - RADICADO CAR- PRORROGA - JUNIO-JULIO,NO,,,,,PENDIENTE PERMISO DE INTERVENCION DEVISAB,,,AMARILLO,,,,,,,EN REVISIÓN,,,,,,,,,,,,,,,,\r\n15,1-oct-26,TRAMO 5 SIBERIA - FUNZA,S2,T5-010,\"K2+984,84\",\"K3+023,57\",\"38,73\",EN REVISION ,NO,NO,,NO,,,,,,,,AMARILLO,,,,,,,LIBERADO,,,,,,,,,,,,,,,,\r\n16,17-nov-26,TRAMO 5 SIBERIA - FUNZA,,T5-011,\"K3+023,57\",\"K3+164,90\",\"141,33\",EN REVISION ,NO,SI,,SI,,,,,,,,AMARILLO,,,,,,,NO VIABLE,,,,,,,,,,,,,,,,\r\n17,,TRAMO 5 SIBERIA - FUNZA,S2,T5-012,\"K3+164,90\",\"K3+332,30\",\"167,40\",EN REVISION ,NO,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n,,TRAMO 5 SIBERIA - FUNZA,2.FALTANTE SECTOR 2 ,T5-014,\"K3+332,30\",\"K3+647,02\",\"314,72\",SIN LIBERAR,NO,SI,EN AJUSTE POR EL CONTRATISTA - PENDIENTE ENTREGA INVENTARIO,SI,SIN LIBERAR ,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n19,,TRAMO 5 SIBERIA - FUNZA,S2,T5-015,\"K3+647,02\",\"K3+803,00\",\"155,98\",EN REVISION ,NO,NO,,NO,Esta sujeto a verificación de longitudes con Aldemar. Abscisas registradas a partir de PDF por la interventoría,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n20,,TRAMO 5 SIBERIA - FUNZA,S2,T5-016,\"K3+803,00\",\"K4+015,00\",\"212,00\",EN REVISION ,NO,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n21,1-oct-26,TRAMO 5 SIBERIA - FUNZA,S2 - ESTACIÓN PRIMAX,T5-017,\"K4+015,00\",\"K4+117,00\",\"102,00\",EN REVISION ,NO,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n22,7-dic-26,TRAMO 5 SIBERIA - FUNZA,1.FALTANTE SECTOR 2 ,T5-018,\"K4+117,00\",\"K4+757,86\",\"640,86\",SIN LIBERAR,NO,SI,PENDIENTE ENTREGA LEVANTAMIENTO INVENTARIO,SI,PENDIENTE DOCUMENTACIÓN,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n23,,TRAMO 5 SIBERIA - FUNZA,,T5-020,\"K4+757,86\",\"K4+878,44\",\"120,58\",EN REVISION ,SI,SI,RADICADO ICCU,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n24,,TRAMO 5 SIBERIA - FUNZA,,,\"K4+878,44\",\"K4+895,11\",\"16,67\",SIN LIBERAR,NO,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n25,5-ago-26,TRAMO 5 SIBERIA - FUNZA,,T5-020A,\"K4+895,11\",\"K5+162,68\",\"267,57\",EN REVISION ,NO,NO,,NO,precencia de cerca y algunos sectores  con vegtacion,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n26,,TRAMO 5 SIBERIA - FUNZA,,T5-021,\"K5+162,00\",\"K5+344,07\",\"182,07\",SIN LIBERAR,NO,SI,PENDIENTE LEVANTAMIENTO INVENTARIO FORESTAL,SI,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n27,5-ago-26,TRAMO 5 SIBERIA - FUNZA,GUALI,T5-022,\"K5+344,07\",\"K5+405,00\",\"60,93\",EN REVISION ,NO,NO,,NO,precencia de cerca y algunos sectores  con vegtacion,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n28,,TRAMO 5 SIBERIA - FUNZA,GUALI - FALTANTE SECTOR 1,T5-023A,\"K5+405,00\",\"K5+424,29\",\"19,29\",EN REVISION ,NO,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n29,5-ago-26,TRAMO 5 SIBERIA - FUNZA,GUALI,T5-022A,\"K5+424,29\",\"K5+436,26\",\"11,97\",EN REVISION ,NO,SI,precencia de cerca y algunos sectores  con vegtacion,NO,precencia de cerca y algunos sectores  con vegtacion,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n30,,TRAMO 5 SIBERIA - FUNZA,,T5-024,\"K5+591,77\",\"K5+654,00\",\"62,23\",SIN LIBERAR,NO,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n31,5-ago-26,TRAMO 5 SIBERIA - FUNZA,,T5-023C,\"K5+593,01\",\"K5+599,29\",\"6,28\",SIN LIBERAR,NO,NO,,NO,Acceso a finca,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n32,5-ago-26,TRAMO 5 SIBERIA - FUNZA,,T5-023D,\"K5+599,29\",\"K5+591,77\",\"7,52\",SIN LIBERAR,NO,NO,,NO,Acceso a finca,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n33,17-nov-26,TRAMO 5 SIBERIA - FUNZA,SAN ISIDRO,T5-025,\"K5+654,00\",\"K5+713,40\",\"59,40\",EN REVISION ,SI,SI,RADICADO CAR - CARCA VIDA,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n34,,TRAMO 5 SIBERIA - FUNZA,KIMERA,T5-026,\"K5+713,40\",\"K5+780,00\",\"66,60\",LIBERADO EN EJECUCION,NO,NO,PERMISO EJECUTADO,NO,,N/A,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n35,,TRAMO 5 SIBERIA - FUNZA,LA GLORIA,T5-027,\"K5+780,00\",\"K5+855,87\",\"75,87\",LIBERADO EN EJECUCION,NO,NO,PERMISO EJECUTADO,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n36,,TRAMO 5 SIBERIA - FUNZA,JAPON,T5-029B,\"K5+855,87\",\"K5+905,45\",\"49,58\",LIBERADO EN EJECUCION,NO,NO,,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n37,,TRAMO 5 SIBERIA - FUNZA,PERU,T5-029,\"K5+905,45\",\"K5+965,37\",\"59,92\",LIBERADO EN EJECUCION,NO,NO,,SI,\"ACERCAMIENTO CON ADMINISTRACION  VERIIFCACION DE LOINDEROS Y PRECAUCION \nCON EL MURO EXITENTE \",N/A,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n38,,TRAMO 5 SIBERIA - FUNZA,PREDIOS CASA BLANCA (CAMPAMENTO DE OBRA),\"T5-037\nT5-036\nT5-035\nT5-034\nT5-033\nT5-032\nT5-031\nT5-030\",\"K5+965,37\",\"K6+020,00\",\"54,63\",LIBERADO EN EJECUCION,NO,NO,,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n39,,TRAMO 5 SIBERIA - FUNZA,CAÑAS BRAVAS,T5-028,\"K6+020,00\",\"K6+538,00\",\"518,00\",LIBERADO EN EJECUCION,NO,NO,,SI, SOCIALIZACION DE INICIO  DE ACTIVIDADES EN HACIENDA EL CACIQUE ,N/A,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n40,,TRAMO 6 MOSQUERA - FUNZA ,,,\"K0+000,00\",\"K0+550,00\",\"550,00\",LIBERADO EN EJECUCION,NO,SI,POC PERMISO YA EN LA CAR,SI,SE  REALIZÓ ACTAS DE VECINDAD Y SOCIALIZACION DE INICIO. PENDIENTE DOCUMENTACIÓN PREDIAL,,,,,,,VERDE,,RT MOSFUN 006 - PENDIENTE PERMISO CAR,,,,,,,,,,,,,,,,,,,,,\r\n41,,TRAMO 7 MOSQUERA - MADRID,,,\"K0+000,00\",\"K4+139,00\",\"4139,00\",EN REVISION ,NO,SI,Se tiene otorgado Permiso de Aprovechamiento Forestal Vigencia hasta 23 Agosto de  2026. Se Talará tan pronto se libere y/o se obtenga acta de inicio. Se debe revisar el esto del Permiso de Intervención con la CAR.,NO,PENDIENTE ACTA DE INICIO E INTERVENCIÓN DEL INVIAS,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n42,,TRAMO 8 FACATATIVA - EL ROSAL,INVASIÓN,T8-001,\"K 0+000,0\",\"K 0+170,0\",\"170,00\",EN REVISION ,si,SI,PENDIENTE RAD CAR - FALTA INFORMACIÓN PREDIAL. AFECTACIÓN PUNTUAL (10m),NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n43,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-001A,\"K 0+007,4\",\"K 0+167,0\",\"159,60\",EN REVISION ,SI,SI,PENDIENTE PERMISO DE INTERVENCIÓN VOLUNTARIA,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n44,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-001A,\"K 0+167,0\",\"K 0+179,0\",\"12,00\",EN REVISION ,SI,NO,,NO,FALTA ÁREA,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n45,1-oct-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-001A,\"K0+170,01\",\"K0+185,97\",\"15,96\",EN REVISION ,SI,NO,,NO,FALTA ÁREA,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n46,1-oct-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-002,\"K0+178,97\",\"K0+203,29\",\"24,32\",EN REVISION ,SI,NO,,NO,FALTA ÁREA,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n47,,TRAMO 8 FACATATIVA - EL ROSAL,PARQUE TEMATICO,,\"K 0+203,3\",\"K 0+350,0\",\"146,70\",LIBERADO EN EJECUCION,SI,SI,APROVEHCAMIENTO FORESTAL,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n48,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-002B,\"K 0+350,0\",\"K 0+550,0\",\"200,00\",SIN LIBERAR,SI,NO,,SI,FALTA ÁREA (L=50 CM - 1 M),,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n49,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 0+550,0\",\"K 0+635,3\",\"85,30\",EN REVISION ,SI,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n50,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-003,\"K 0+671,0\",\"K 0+980,0\",\"309,00\",EJECUTADO,NO,SI,,NO,NA,JUAN APONTE,,,,,,AZUL,,,,,,,,,,,,,,,,,,,,,,,\r\n51,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-005,\"K 0+980,0\",\"K 1+112,0\",\"132,00\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n52,1-oct-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-005A,\"K1+112,20\",\"K1+299,64\",\"187,44\",EN REVISION ,SI,SI,RADICADO CAR - APROVECHAMIENTO FORESTAL - PENDIENTE ASIGNACIÓN VISITA,SI,permisos de intervención anticipada. El proetario ya tiene conocimiento de intervención.,,,,,,,AMARILLO,,DEPENDIENDO REPLANTEO EL CONTRATISTA VA A DEFINIR TIPO DE ESTRUCTURA SEA GAVIÓN O TALUD ,,,,,,,,,,,,,,,,,,,,,\r\n53,,TRAMO 8 FACATATIVA - EL ROSAL,LA TABLAZA,T8-006,\"K 1+299,6\",\"K 2+428,0\",\"1128,40\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n54,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,LA TRINIDAD ,T8-010,\"K2+428,98\",\"K2+535,27\",\"106,29\",EN REVISION ,SI,SI,Aprovechamiento forestal de árboles - PENDIENTE PERMISO DE INTERVENCIÓN VOLUNTARIA,SI,\"no hay observaciones en area, se presencia gran cantidad  de arboles se recomienda descapote del terreno para inicar obra\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n55,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-013,\"K 2+535,3\",\"K 2+800,4\",\"265,13\",EN REVISION ,NO,SI,Aprovechamiento forestal de árboles - PENDIENTE ENTREGA DEL DR. CARLOS,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n56,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 2+800,4\",\"K 2+829,5\",\"29,08\",EN REVISION ,NO,SI,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n57,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-014,\"K2+800,40\",\"K2+829,48\",\"29,08\",EN REVISION ,,NO,,NO,\"no hay observaciones en area, se debe tener en cunta las cercas y portones\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n58,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-014_1,\"K2+829,48\",\"K2+867,75\",\"38,27\",EN REVISION ,,NO,,NO,\"no hay observaciones en area, se debe tener en cunta las cercas y portones\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n59,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-016,\"K2+867,75\",\"K2+905,95\",\"38,20\",EN REVISION ,,NO,,NO,\"no hay observaciones en area, se debe tener en cunta las cercas y portones\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n60,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 2+906,0\",\"K 3+043,2\",\"137,26\",SIN LIBERAR,NO,NO,,SI,PERMISO DEL PROPIETARIO,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n61,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 3+043,2\",\"K 3+071,8\",\"28,62\",EN REVISION ,NO,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n62,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-016,\"K3+043,21\",\"K3+071,83\",\"28,62\",EN REVISION ,NO,SI,CERCAS VIVAS - RADICADO ICCU,NO,\"no hay obsrvaciones en area, se envidencias arboles\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n63,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-017,\"K3+071,83\",\"K3+105,30\",\"33,47\",EN REVISION ,SI,NO,CERCAS VIVAS,NO,\"No hay observaciones en cuanto área, se evidncian presencia de pocos arboles\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n64,,TRAMO 8 FACATATIVA - EL ROSAL,FINCA LOS CEREZOS,,\"K 3+105,3\",\"K 3+350,0\",\"244,71\",LIBERADO EN EJECUCION,NO,SI,ACTA A GESTION DE RIESGOS - 20261125235 5/11/2026 - RADICADO CAR,SI,NA,N/A,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n65,,TRAMO 8 FACATATIVA - EL ROSAL,MINISTERIO DE DEFENSA,,\"K 3+350,0\",\"K 3+450,0\",\"100,00\",LIBERADO EN EJECUCION,NO,NO,\"Se solicito al ICCU Trámite de Permisos de AF ante la CAR, esta demorando porque debe autorizar el Ministerio de Defensa.\",SI,ACTA DE VECINDAD EFECTUADA ,N/A,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n66,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 3+450,0\",\"K 3+853,8\",\"403,75\",LIBERADO EN EJECUCION,NO,SI,,SI,NA,RAUL ACOSTA,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n67,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-018,\"K0+566,00\",\"K3+883,53\",\"3317,53\",EN REVISION ,SI,SI,CERCAS VIVAS - SE REMITIERON PAGOS,SI,NA,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n68,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 3+883,5\",\"K 4+316,1\",\"432,52\",LIBERADO EN EJECUCION,NO,NO,,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n69,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-022,\"K4+316,06\",\"K4+332,92\",\"16,86\",EN REVISION ,SI,SI,APROVECHAMIENTO Y CERCA VIVA,,\"No hay observaciones en cuanto área, se evidncian presencia de pocos arboles y cerca viva\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n70,,TRAMO 8 FACATATIVA - EL ROSAL,,,\"K 4+332,9\",\"K 4+348,3\",\"15,36\",SIN LIBERAR,NO,NO,,SI,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n71,5-ago-26,TRAMO 8 FACATATIVA - EL ROSAL,,T8-023,\"K4+348,21\",\"K4+364,14\",\"15,93\",EN REVISION ,,NO,,,\"No hay observaciones en cuanto área, se evidncian presencia de pocos arboles y cerca viva\",,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n72,,TRAMO 8 FACATATIVA - EL ROSAL,,T08-24A,\"K 4+348,3\",\"K 4+361,1\",\"12,86\",EN REVISION ,SI,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n73,,TRAMO 8 FACATATIVA - EL ROSAL,,T08-24B,\"K 4+361,1\",\"K 4+403,0\",\"41,86\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n74,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 4+403,0\",\"K 4+705,0\",\"302,00\",LIBERADO EN EJECUCION,NO,SI,,SI,NA,RAUL ACOSTA,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n75,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 4+705,0\",\"K 4+968,8\",\"263,80\",LIBERADO EN EJECUCION,NO,SI,,SI,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n76,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 4+968,8\",\"K 4+994,9\",\"26,10\",EN REVISION ,SI,SI,,SI,NA,RAUL ACOSTA,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n77,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 4+994,9\",\"K 5+032,4\",\"37,50\",LIBERADO EN EJECUCION,NO,NO,,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n78,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 5+032,4\",\"K 5+052,2\",\"19,80\",EN REVISION ,SI,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n79,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 5+052,2\",\"K 5+064,1\",\"11,90\",LIBERADO EN EJECUCION,,NO,,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n80,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 5+064,1\",\"K 5+097,9\",\"33,80\",EN REVISION ,SI,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n81,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 5+097,9\",\"K 5+157,0\",\"59,10\",LIBERADO EN EJECUCION,,NO,,NO,,,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n82,,TRAMO 9 TENJO - SIBERIA,,,\"K1+830,00\",\"K2+360,00\",\"530,00\",EJECUTADO,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,\"ARKICIVILIA \nPEDRO GRISALES (RAMPAS ACCESOS)\",,,,,,AZUL,,,,,,,,,,,,,,,,,,,,,,,\r\n83,,TRAMO 9 TENJO - SIBERIA,,,\"K2+360,00\",\"K2+680,00\",\"320,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,\"ALQUIEQUIPOS \n(RIASCOS) \",,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n84,,TRAMO 9 TENJO - SIBERIA,,,\"K2+680,00\",\"K2+850,00\",\"170,00\",SIN LIBERAR,NO,SI,POC-Prolongación ODT existente K2+835 - BATIMETRÍA - MODELACIÓN,SI,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n85,,TRAMO 9 TENJO - SIBERIA,,,\"K2+850,00\",\"K2+960,00\",\"110,00\",LIBERADO EN EJECUCION,NO,SI,,SI,FALTA REALIZAR ACTAS DE CIERRE Y REUNION DE FINALIZACION ,PEDRO VERGARA,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n86,5-ago-26,TRAMO 9 TENJO - SIBERIA,FINCA EL PORTAL,T9-009,\"K2+960,36\",\"K3+099,03\",\"138,67\",EN REVISION ,SI,SI,POC-CANALIZACIÓN-BATIMETRÍA Silvicultural  - Inventario forestal por parte del Contratista-,SI,\"SE REALIZÓ ACTA DE VECINDAD DE INICIO PREDIO FINCA EL PORTAL\nno se reflejan objeciones en cuanto a área, se evidencia  gran presencia de material  vegetal y de arboles\",N/A,,,Entrega de inventario por el contratista el 20/11/2026,,,AMARILLO,,YA SE REALIZÓ ROCERÍA,,,,,,,,,,,,,,,,,,,,,\r\n87,5-ago-26,TRAMO 9 TENJO - SIBERIA,,T9-009A,\"K3+099,03\",\"K3+225,17\",\"126,14\",EN REVISION ,SI,SI,\"Estado actual Trabajo de campo Inventario Forestal, Se require un roceria para poder terminar el inventario forestal. no se reflejan objeciones en cuanto a área, se evidencia  gran presencia de material  vegetal y de arboles\",NO,Silvicultural  - Inventario forestal por parte del Contratista-,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n88,,TRAMO 9 TENJO - SIBERIA,,T9-010,\"K3+225,17\",\"K3+507,03\",\"281,86\",SIN LIBERAR,NO,SI,Silvicultural  - Inventario forestal por parte del Contratista,SI,INVENTARIO FORESTAL CONTRATISTA,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n89,5-ago-26,TRAMO 9 TENJO - SIBERIA,,\"T9-011\n\",\"K3+507,03\",\"K3+841,08\",\"334,05\",EN REVISION ,SI,SI,\"Ya se realizó el Inventario Forestal y esta en proceso de digitalización para radicar inforamción al ICCU, Pendiente aporte de Gestión Predial Permiso de Intervención Predio Privado para gestionar permiso ante la CAR. - PENDIENTE DOCUMENTOS PREDIALES-Silvicultural  - Inventario forestal por parte del Contratista-\",SI,SOCIALIZACIÓN PROYECTO AL ADMINISTRADOR DE LA FINCA Y ESPERA DEL CONTACTO TELEFÓNICO DEL PROPIETARIO PARA PROCEDER CON EL ACTA DE VECINDAD DE INICIO,N/A,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n90,5-ago-26,TRAMO 9 TENJO - SIBERIA,,T9-012,\"K3+841,08\",\"K4+248,92\",\"407,84\",EN REVISION ,NO,SI,\"Ya se realizó el Inventario Forestal y esta en proceso de digitalización para radicar. RAD. ICCU inforamción al ICCU, Pendiente aporte de Gestión Predial Permiso de Intervención Predio Privado para gestionar permiso ante la CAR.\",SI,SOCIALIZACIÓN PROYECTO AL ADMINISTRADOR DE LA FINCA Y ESPERA DEL CONTACTO TELEFÓNICO DEL PROPIETARIO PARA PROCEDER CON EL ACTA DE VECINDAD DE INICIO,N/A,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n91,,TRAMO 9 TENJO - SIBERIA,,T9-013,\"K4+248,92\",\"K4+848,53\",\"599,61\",EN REVISION ,SI,SI,APROVECHAMIENTO FORESTAL -CERCA VIVA- POC-PROLONGACION ODT-BATIMETRIA-RAD. ICCU,NO,,,,,,,,AMARILLO,,EN MANOS DE CARLOS ANDRES JURICIDO ICCU,,,,,,,,,,,,,,,,,,,,,\r\n92,5-ago-26,TRAMO 9 TENJO - SIBERIA,,T9-014,\"K4+848,53\",\"K4+940,46\",\"91,93\",EN REVISION ,SI,SI,Se debe hacer materialización o topografía con el fin de evaluar el alcance fisico para evaluar si es necesario realizar solicitud de aprovechamiento forestal en Predio Privado. Árboles de gran porte. ,SI,SOCIALIZACIÓN PROYECTO AL ADMINISTRADOR DE LA FINCA Y ESPERA DEL CONTACTO TELEFÓNICO DEL PROPIETARIO PARA PROCEDER CON EL ACTA DE VECINDAD DE INICIO,N/A,,,,,,AMARILLO,,PROPIETARIO HIZO UN LEVANTAMIENTO. SE REALIZA LEVANTAMIENTO Y SE LE REMITIÓ,,,,,,,,,,,,,,,,,,,,,\r\n93,,TRAMO 9 TENJO - SIBERIA,CATAPILCO,,\"K4+940,46\",\"K5+510,00\",\"569,54\",EJECUTADO,NO,NO,,SI,NA ,PEDRO VERGARA,,,,,,AZUL,,,,,,,,,,,,,,,,,,,,,,,\r\n94,7-dic-26,TRAMO 9 TENJO - SIBERIA,GIMNASIO CAMPESTRE SAN RAFAEL,\"T9-018\nT9-028\",\"K5+510,00\",\"K5+997,00\",\"487,00\",SIN LIBERAR,SI,NO,APROVECHAMIENTO - CERCA VIVA,NO,YA SE CUENTAN CON PERMISOS DE INTERVENCIÓN SUSCRITAS,,,,,,,ROJO,,DEBE ESTAR EN PROGRAMACIÓN,,,,,,,,,,,,,,,,,,,,,\r\n95,7-dic-26,TRAMO 9 TENJO - SIBERIA,,T9+019,\"K5+997,00\",\"K6+310,00\",\"313,00\",SIN LIBERAR,NO,SI,Radicado en la CAR Solcitud de Aprovechamiento Forestal,SI,SE EFECTUÓ EL ACTA DE VECINDAD DE INICIÓ Y ESTA PENDIENTE FIRMAS,N/A,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n96,,TRAMO 9 TENJO - SIBERIA,VILLA LOYOLA ,T9-060 / T9-030,\"K6+310,00\",\"K6+846,01\",\"536,01\",EN REVISION ,NO,SI,APROVECHAMIENTO - CERCA VIVA,NO,FALTA REALIZAR VALIDACIÓN DE ABSICISADOS CON ALDEMAR,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n97,,TRAMO 9 TENJO - SIBERIA,,,\"K6+846,01\",\"K7+000,00\",\"153,99\",SIN LIBERAR,,SI,,,,,,,,,,ROJO,,,,\"04/12/2026 - Sin RT,sin liberar. y sin cronograma predial \",,,,,,,,,,,,,,,,,,,\r\n98,,TRAMO 9 TENJO - SIBERIA,,,\"K7+000,00\",\"K7+120,00\",\"120,00\",SIN LIBERAR,NO,SI,Pendiente que área técnica presente la solución hidraulica para que ambiental pueda definir el alcance y revisar los árboles que requiren Tala. ,SI,SE EFECTUÓ ACTA DE VECINDAD DE INICIO. Revisión de Diseño Hidraúlico.,N/A,,,,,,ROJO,,,,\"04/12/2026 - Sin RT,sin liberar. y sin cronograma predial \",,,,,,,,,,,,,,,,,,,\r\n99,,TRAMO 9 TENJO - SIBERIA,RESTAURANTE MI FINCA,,\"K7+120,00\",\"K7+215,00\",\"95,00\",LIBERADO EN EJECUCION,NO,NO,,NO,,,,,,,,VERDE,,,,\"04/12/2026 - Sin RT, en ejecución.\",,,,,,,,,,,,,,,,,,,\r\n100,,TRAMO 9 TENJO - SIBERIA,,,\"K7+215,00\",\"K7+660,00\",\"445,00\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,\"04/12/2026 - Sin RT,sin liberar. y sin cronograma predial \",,,,,,,,,,,,,,,,,,,\r\n101,,TRAMO 9 TENJO - SIBERIA,,,\"K7+660,00\",\"K7+810,00\",\"150,00\",LIBERADO EN EJECUCION,NO,SI,,SI,NA ,ANDRES PEREZ,,,,,,VERDE,,,,\"04/12/2026 - Sin RT, en ejecución.\",,,,,,,,,,,,,,,,,,,\r\n102,,TRAMO 9 TENJO - SIBERIA,LA JIRA,,\"K7+810,00\",\"K8+190,00\",\"380,00\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n103,,TRAMO 9 TENJO - SIBERIA,,,\"K8+190,00\",\"K8+310,00\",\"120,00\",LIBERADO EN EJECUCION,NO,SI,Aprobado CAR Aprovechamiento Forestal Informe Técnico DRSC No. 063 de 16 ENE. 2026. Árboles en riesgo Inminente,SI,NA ,ANDRES PEREZ,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n104,,TRAMO 9 TENJO - SIBERIA,,,\"K8+310,00\",\"K8+620,00\",\"310,00\",SIN LIBERAR,SI,SI,POC- Prolongación ODT existente-BATIMETRIA,NO,,,,,,,,ROJO,,CAMBIO DE CRUCE,,,,,,,,,,,,,,,,,,,,,\r\n105,,TRAMO 9 TENJO - SIBERIA,POTRERO DEL RÍO,,\"K8+620,00\",\"K9+000,00\",\"380,00\",LIBERADO EN EJECUCION,NO,SI,DOS PERMISOS EN CURSO FORESTAL Y POC,SI,NA ,\"ANDRES PEREZ \nIBR \",,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n106,,TRAMO 9 TENJO - SIBERIA,,,\"K9+000,00\",\"K9+326,89\",\"326,89\",SIN LIBERAR,SI,NO,,SI,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n107,5-ago-26,TRAMO 9 TENJO - SIBERIA,URBANISMO SANTA LUCIA,,\"K9+326,89\",\"K9+404,18\",\"77,29\",EN REVISION ,NO,SI,RADICADO CAR,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n108,,TRAMO 9 TENJO - SIBERIA,,,\"K9+404,18\",\"K9+600,10\",\"195,92\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n109,5-ago-26,TRAMO 9 TENJO - SIBERIA,URBANISMO EL JUNCAL,,\"K9+600,10\",\"K9+743,71\",\"143,61\",EN REVISION ,SI,NO,,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n110,,TRAMO 9 TENJO - SIBERIA,,,\"K9+743,71\",\"K10+050,00\",\"306,29\",SIN LIBERAR,NO,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n111,,TRAMO 9 TENJO - SIBERIA,,,\"K10+050,00\",\"K10+425,00\",\"375,00\",EJECUTADO,NO,NO,,SI,,PEDRO VERGARA,,,,,,AZUL,,,,,,,,,,,,,,,,,,,,,,,\r\n112,,TRAMO 9 TENJO - SIBERIA,,,\"K10+425,00\",\"K10+555,18\",\"130,18\",SIN LIBERAR,SI,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n113,5-ago-26,TRAMO 9 TENJO - SIBERIA,LIMBALÚ,T9-047,\"K10+555,18\",\"K10+609,71\",\"54,53\",EN REVISION ,NO,SI,Aprovechamiento forestal de árboles aislados,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n114,5-ago-26,TRAMO 9 TENJO - SIBERIA,,T9-048,\"K10+609,71\",\"K10+708,37\",\"98,66\",EN REVISION ,NO,SI,PENDIENTE PERMISO DE INTERVENCIÓN CAR,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n115,5-ago-26,TRAMO 9 TENJO - SIBERIA,,T9-049,\"K10+708,37\",\"K10+744,87\",\"36,50\",EN REVISION ,NO,NO,Radicado ICCU Solcitud de Aprovechamiento Forestal. Pendiente Permiso de Intervención para radicar en la CAR. Predio Limbalú,SI,PROCESO DE IDENTIFICACIÓN Y CONTACTO DE PROPIETARIO,N/A,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n116,5-ago-26,TRAMO 9 TENJO - SIBERIA,,T9-049A,\"K10+744,87\",\"K10+859,61\",\"114,74\",EN REVISION ,NO,NO,Radicado ICCU Solcitud de Aptovechamiento Forestal. Pendiente Permiso de Intervención para radicar en la CAR. Predio Limbalú,SI,PROCESO DE IDENTIFICACIÓN Y CONTACTO DE PROPIETARIO,N/A,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n117,,TRAMO 9 TENJO - SIBERIA,,T9-050,\"K10+859,61\",\"K11+000,94\",\"141,33\",SIN LIBERAR,SI,SI,Radicado ICCU Solcitud de Aptovechamiento Forestal. Pendiente Permiso de Intervención. PERMISO APROBADO POR LA CAR para radicar en la CAR. Predio Limbalú,SI,PROCESO DE IDENTIFICACIÓN Y CONTACTO DE PROPIETARIO,N/A,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n118,,TRAMO 9 TENJO - SIBERIA,,T9-051,\"K11+000,94\",\"K11+060,35\",\"59,41\",EN REVISION ,NO,SI,POC - PENDIENTE INVENTARIO,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n119,,TRAMO 9 TENJO - SIBERIA,,,\"K11+060,35\",\"K11+646,56\",\"586,21\",SIN LIBERAR,NO,SI,POC- Prolongación ODT  existente K11+065-BATIMETRIA,SI,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n120,5-ago-26,TRAMO 9 TENJO - SIBERIA,VALLEJO KIDS,T9-055,\"K11+646,56\",\"K11+798,06\",\"151,50\",LIBERADO EN EJECUCION,SI,SI,árbol km 11+ 710  tramo 9 - PERMISO EJECUTADO Y OTRO EN CURSO (2 ARBOLES),NO,\"no se reflejan objeciones en cuanto a área, se evidencia  gran presencia de material  vegetal y de arboles\",,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n121,,TRAMO 9 TENJO - SIBERIA,PREDIO LA GRANJA ,T9-056,\"K11+798,06\",\"K12+031,90\",\"233,84\",SIN LIBERAR,SI,SI,\"Pendiente de la autorización por parte del área de Gestión Predial para coordinar el ingreso al predio y ejecutar el Inventario Forestal en propiedad privada. Lo anterior, considerando la sensibilidad de los propietarios frente al acceso al predio, por lo que el ingreso deberá realizarse una vez se cuente con su autorización y la debida coordinación por parte de Gestión Predial.\",SI,PENDIENTE PREDIAL LIBERE Y ENTREGUE ÁREAS Y DOCUMENTACIÓN Y EJECUCIÓN,JAIRO FUENTES,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n122,1-oct-26,TRAMO 9 TENJO - SIBERIA,LA VICTORIA,T9-057,\"K12+031,91\",\"K12+193,61\",\"161,70\",EN REVISION ,SI,SI,APROVECHAMIENTO - RECOLECC. INFOR FOREST,NO,,,,,,,,AMARILLO,,,,,,,,,,,,,,,,,,,,,,,\r\n123,,TRAMO 9 TENJO - SIBERIA,,,\"K 12+215,0\",\"K 13+000,0\",\"785,00\",LIBERADO EN EJECUCION,NO,SI,,SI,NA,JAIRO FUENTES,,,,,,VERDE,,,,,,,,,,,,,,,,,,,,,,,\r\n124,,TRAMO 8 FACATATIVA - EL ROSAL,,T8-026,\"K 5+157,0\",\"K 5+350,0\",\"193,00\",LIBERADO EN EJECUCION,SI,NO,,NO,,,,,,,,VERDE,,PENDIENTE DISEÑO CONEXIÓN A ODT EN K5+250,,,,,,,,,,,,,,,,,,,,,\r\n125,,TRAMO 5 SIBERIA - FUNZA,,,\"K5+436,26\",\"K5+593,01\",\"156,75\",SIN LIBERAR,NO,NO,,NO,,,,,,,,ROJO,,,,,,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\r\n,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,\r\n,,,,,,,\"33966,17\",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"</script>
 <script>
 (async () => {
-  const CORTE_F = '25 de noviembre de 2026';
+  const CORTE_F = '25 de noviembre de 2026', CORTE_M = '15 de diciembre de 2026';
+  // Hoja «MATRIZ RESTRICCIONES» de interventoría (la del tablero restricciones-interventoria). Debe seguir compartida con el enlace.
+  const MATRIZ_URL = 'https://docs.google.com/spreadsheets/d/1vVKCr3xlwIHR5h9C4fSPNZkl5xHgnzGH/export?format=csv&gid=1463991075';
   const $ = (id) => document.getElementById(id);
-  // Corredor de la hoja de frentes -> eje del KML (para dibujar) y número de tramo de la hoja de permisos.
+  // Corredor -> eje del KML (para dibujar) y número de tramo de la hoja de permisos.
+  // Contratista: T5, MOS, MM, T8, T9, LPA, LPB, SC. Interventoría: el número de tramo de la matriz se lleva a la misma clave.
   const EJE_DE = { T5: 'T5', MOS: 'MOS', MM: 'MM', T8: 'T8', T9: 'T9', SC: 'SC' };
-  const TRAMO_N = { T5: 5, MOS: 6, MM: 7, T8: 8, T9: 9, LPA: 10, LPB: 10, SC: 4 };
+  const TRAMO_N = { T5: 5, MOS: 6, MM: 7, T8: 8, T9: 9, LPA: 10, LPB: 10, SC: 4, T10: 10, T4: 4 };
+  const CLAVE_DE_N = { 4: 'T4', 5: 'T5', 6: 'MOS', 7: 'MM', 8: 'T8', 9: 'T9', 10: 'T10' };
   const LIBRES = ['LIBERADO EN EJECUCION', 'LIBERADO', 'EJECUTADO'];
   const ET_EST = { 'SIN LIBERAR': 'Sin liberar', 'PREDIO ENTREGADO - NO VIABLE': 'Entregado no viable', 'NO VIABLE': 'No viable', 'ENTREGADO - EN REVISION': 'Entregado, en revisión', 'EN REVISION': 'En revisión', 'LIBERADO EN EJECUCION': 'Liberado en ejecución', 'LIBERADO': 'Liberado', 'EJECUTADO': 'Ejecutado' };
   const GRUPO = (e) => (LIBRES.includes(e) ? 'lib' : /REVISION/.test(e) ? 'rev' : 'bloq');
@@ -425,6 +433,52 @@ window.__CARGA = (async () => {
       sector: t.nombre || t.sector || '', rt: t.rt || '', ai, af, estado: String(t.estado || '').toUpperCase(),
       obsAmb: t.obs_ambiental || '', obsSoc: t.obs_social || '', avance: t.avance_pct, contratista: t.contratista || '', restriccion: '', accion: '' };
   };
+  // ---------- matriz de restricciones de interventoría (se lee en vivo solo si se elige esa fuente) ----------
+  function csv(text) {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(f); f = ''; }
+      else if (c === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (c !== '\r') f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  }
+  const limpio = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+  const decimal = (s) => { let t = String(s || '').replace(/[\s%]/g, ''); if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.'); return t; };
+  const absc = (s) => { const m = decimal(String(s || '').replace(/K/gi, '')).match(/^(\d+)\+(\d+(?:\.\d+)?)$/); return m ? Number(m[1]) * 1000 + parseFloat(m[2]) : null; };
+  function leerMatriz(text) {
+    const R = csv(text);
+    const h = R.findIndex((r) => limpio(r[0]).toUpperCase() === 'ID');
+    if (h < 0) throw new Error('No se encontró la fila de encabezados (ID) de la matriz');
+    const out = [];
+    for (const r of R.slice(h + 1)) {
+      if (!/^\d+$/.test(limpio(r[0]))) continue;
+      const nm = limpio(r[2]).toUpperCase().match(/TRAMO\s*(\d+)/), n = nm ? +nm[1] : null, k = CLAVE_DE_N[n] || ('TRAMO_' + (n ?? 'SIN'));
+      let ai = absc(r[5]), af = absc(r[6]);
+      if (ai != null && af != null && af < ai) [ai, af] = [af, ai];
+      out.push({ id: 'M' + limpio(r[0]), k, n, tramo: n ? nombreCorr(k) || `Tramo ${n}` : 'Sin tramo',
+        sector: limpio(r[3]), rt: limpio(r[4]), ai, af, estado: limpio(r[8]).toUpperCase(),
+        obsAmb: limpio(r[11]), obsSoc: limpio(r[13]), avance: null, restriccion: limpio(r[16]), accion: limpio(r[17]),
+        responsable: limpio(r[18]), fcomp: limpio(r[19]) });
+    }
+    if (out.length < 5) throw new Error('La matriz llegó casi vacía');
+    return out;
+  }
+  let matrizCarga = null;
+  const cargarMatriz = () => matrizCarga || (matrizCarga = (async () => {
+    try {
+      const r = await fetch(MATRIZ_URL, { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return { sectores: leerMatriz(await r.text()), vivo: true };
+    } catch (e) {
+      console.warn('No se pudo leer la matriz de interventoría en vivo; se usa el corte.', e);
+      return { sectores: leerMatriz(JSON.parse($('cx-matriz-corte').textContent)), vivo: false };
+    }
+  })());
   // ---------- permisos: los mismos que ya leyó la página ----------
   const OTORGADO = ['Aprobado CAR', 'Permiso Ejecutado', 'Permiso Programado', 'Permiso con restricción para la ejecución'];
   const ahora = new Date(), hoy = Date.UTC(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
@@ -448,10 +502,11 @@ window.__CARGA = (async () => {
   const PERMISOS = (window.__DATOS.permisos || []).map(evaluarPermiso);
   const EJ = window.__DATOS.ejes || [];
   const frentesVivo = await window.__CARGA_FRENTES;
-  const MATRIZ = (window.__DATOS.tramos || []).map(deFrente);
-  const hora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }).replace(/\.$/, '');
-  $('cx-fuente').textContent = frentesVivo ? `Estado predial leído en vivo de la hoja FRENTES DE OBRA del contratista a las ${hora}.` : `No se pudo leer la hoja FRENTES DE OBRA en este momento; se muestra su corte del ${CORTE_F}.`;
-  $('cx-fuente').className = 'cx-fuente ' + (frentesVivo ? 'vivo' : 'corte');
+  const CONTRATISTA = { sectores: (window.__DATOS.tramos || []).map(deFrente), vivo: frentesVivo };
+  let MATRIZ = [];   // sectores de la fuente predial elegida
+  let SRC = new URLSearchParams(location.search).get('fuente') === 'interventoria' ? 'interventoria' : 'contratista';
+  const FUENTE_TXT = { contratista: 'la hoja FRENTES DE OBRA del contratista', interventoria: 'la MATRIZ RESTRICCIONES de interventoría' };
+  const UNIDAD = () => (SRC === 'contratista' ? 'frente' : 'sector');
   // ---------- cruce ----------
   const ejeDe = Object.fromEntries(EJ.map((e) => [e.eje_id, e.geom]));
   function subLinea(pts, a, b) {
@@ -465,7 +520,7 @@ window.__CARGA = (async () => {
   const conHoja = new Set(PERMISOS.map((p) => p.tramo));
   const ORDEN_EST = ['PREDIO ENTREGADO - NO VIABLE', 'NO VIABLE', 'SIN LIBERAR', 'ENTREGADO - EN REVISION', 'EN REVISION', 'LIBERADO EN EJECUCION', 'LIBERADO', 'EJECUTADO'];
   const rango = (e) => { const i = ORDEN_EST.indexOf(e); return i < 0 ? -1 : i; };
-  const PIEZAS = [];
+  let PIEZAS = [];
   function cruzar(k, sectores) {
     const n = TRAMO_N[k], sinHoja = !conHoja.has(n);
     const ivs = sectores.map((s) => ({ s, A: s.ai, B: s.af > s.ai ? s.af : s.ai + 1 }));
@@ -499,24 +554,33 @@ window.__CARGA = (async () => {
       PIEZAS.push(prev);
     }
   }
-  const porTramo = new Map();
-  for (const s of MATRIZ) {
-    if (s.ai == null || s.af == null) {
-      const grupo = GRUPO(s.estado);
-      PIEZAS.push({ s, sectores: [s], sRestr: grupo === 'lib' ? [] : [s], grupo, sinHoja: !conHoja.has(s.n), ini: null, fin: null, largo: 0, permisos: [], avisos: [], clase: grupo === 'bloq' ? 'bloq' : 'sindato', sinAbs: true });
-      continue;
+  function construirPiezas() {
+    PIEZAS = [];
+    const porTramo = new Map();
+    for (const s of MATRIZ) {
+      if (s.ai == null || s.af == null) {
+        const grupo = GRUPO(s.estado);
+        PIEZAS.push({ s, sectores: [s], sRestr: grupo === 'lib' ? [] : [s], grupo, sinHoja: !conHoja.has(s.n), ini: null, fin: null, largo: 0, permisos: [], avisos: [], clase: grupo === 'bloq' ? 'bloq' : 'sindato', sinAbs: true });
+        continue;
+      }
+      if (!porTramo.has(s.k)) porTramo.set(s.k, []); porTramo.get(s.k).push(s);
     }
-    if (!porTramo.has(s.k)) porTramo.set(s.k, []); porTramo.get(s.k).push(s);
+    // Con eje en el KML las abscisas son únicas por corredor; sin eje (Los Puentes, con varios K0) cada frente o sector va por separado.
+    porTramo.forEach((ss, k) => { if (EJE_DE[k]) cruzar(k, ss); else ss.forEach((s) => cruzar(k, [s])); });
+    PIEZAS.forEach((p) => { p.geom = EJE_DE[p.s.k] && p.ini != null && p.fin != null ? subLinea(ejeDe[EJE_DE[p.s.k]], p.ini, p.fin) : null; });
   }
-  porTramo.forEach((ss, k) => cruzar(k, ss));   // cada corredor de la hoja tiene su propio abscisado
-  PIEZAS.forEach((p) => { p.geom = EJE_DE[p.s.k] && p.ini != null && p.fin != null ? subLinea(ejeDe[EJE_DE[p.s.k]], p.ini, p.fin) : null; });
   const SIN_UBIC = PERMISOS.filter((p) => p.restringe && p.ini == null);
 
   // ---------- filtros ----------
   const F = { tramo: 'ALL', clase: 'ALL' };
-  const tramos = [...new Map(MATRIZ.filter((s) => s.k).map((s) => [s.k, s.tramo])).entries()].sort((a, b) => (TRAMO_N[a[0]] ?? 99) - (TRAMO_N[b[0]] ?? 99) || a[0].localeCompare(b[0]));
+  let tramos = [];
   const selT = $('cx-tramo'), selC = $('cx-clase');
-  selT.add(new Option('Todos los tramos', 'ALL')); tramos.forEach(([n, nom]) => selT.add(new Option(nom, String(n))));
+  function poblarTramos() {
+    tramos = [...new Map(MATRIZ.filter((s) => s.k).map((s) => [s.k, s.tramo])).entries()].sort((a, b) => (TRAMO_N[a[0]] ?? 99) - (TRAMO_N[b[0]] ?? 99) || a[0].localeCompare(b[0]));
+    selT.replaceChildren(new Option('Todos los tramos', 'ALL')); tramos.forEach(([n, nom]) => selT.add(new Option(nom, String(n))));
+    if (!tramos.some(([k]) => k === F.tramo)) F.tramo = 'ALL';
+    selT.value = F.tramo;
+  }
   selC.add(new Option('Todas las condiciones', 'ALL')); CLASES.forEach((c) => selC.add(new Option(ET_CL[c], c)));
   const enTramo = (p) => F.tramo === 'ALL' || p.s.k === F.tramo;
 
@@ -530,7 +594,7 @@ window.__CARGA = (async () => {
   L.control.scale({ imperial: false }).addTo(map);
   map.on('click', () => map.scrollWheelZoom.enable());
   EJ.filter((e) => Object.values(EJE_DE).includes(e.eje_id)).forEach((e) => L.polyline(e.geom.map((p) => [p[1], p[0]]), { color: '#7d8781', weight: 3, opacity: 0.55, dashArray: '4 6', interactive: false }).addTo(gEjes));
-  $('cx-leyenda').innerHTML = RESALTADAS.map((c) => `<span style="--c:${V(c)}"><i></i>${ET_CL[c]}</span>`).join('') + `<span style="--c:${V('bloq')}"><i style="height:3px;opacity:.6"></i>${ET_CL.bloq}</span><span style="--c:#7d8781"><i style="height:3px"></i>Eje sin frente registrado</span>`;
+  $('cx-leyenda').innerHTML = RESALTADAS.map((c) => `<span style="--c:${V(c)}"><i></i>${ET_CL[c]}</span>`).join('') + `<span style="--c:${V('bloq')}"><i style="height:3px;opacity:.6"></i>${ET_CL.bloq}</span><span style="--c:#7d8781"><i style="height:3px"></i>Eje sin frente o sector registrado</span>`;
 
   // Abscisado del KML: cada 1 km lejos, 500 m a media distancia, 100 m de cerca (igual que el mapa principal)
   const gAbs = L.layerGroup().addTo(map), gYo = L.layerGroup().addTo(map);
@@ -574,10 +638,10 @@ window.__CARGA = (async () => {
     const nom = k ? tramos.find(([c]) => c === k)?.[1] || k : mejor.eje;
     const nodos = [linea(`Está a ${fm.format(mejor.d)} m del eje de ${esc(nom)}, cerca de la abscisa <strong>${kfmt(mejor.v)}</strong> · ${prec}.`, 't')];
     const pz = k ? PIEZAS.find((q) => q.s.k === k && q.ini != null && mejor.v >= q.ini && mejor.v <= q.fin) : null;
-    if (!pz) nodos.push(linea('Esa abscisa no tiene un frente registrado en la hoja de frentes de obra del contratista.'));
+    if (!pz) nodos.push(linea(`Esa abscisa no tiene un ${UNIDAD()} registrado en ${FUENTE_TXT[SRC]}.`));
     else {
       nodos.push(linea(`Condición: ${chip(pz.clase, ET_CL[pz.clase])} · tramo ${kfmt(pz.ini)} – ${kfmt(pz.fin)}`));
-      nodos.push(linea(`Frente: ${pz.sectores.map((s) => `${esc(s.sector || s.rt || 'frente sin nombre')} (${esc(etEst(s.estado))})`).join(' · ')}`));
+      nodos.push(linea(`${UNIDAD() === 'frente' ? 'Frente' : 'Sector'}: ${pz.sectores.map((s) => `${esc(s.sector || s.rt || (UNIDAD() + ' sin nombre'))} (${esc(etEst(s.estado))})`).join(' · ')}`));
       nodos.push(linea(pz.permisos.length ? `Permisos que restringen: ${chipsAl(pz.permisos)}` : pz.sinHoja ? 'Este tramo no tiene hoja de permisos ambientales.' : 'Ningún permiso ambiental pendiente o vencido en este punto.'));
     }
     mostrar(...nodos);
@@ -612,8 +676,10 @@ window.__CARGA = (async () => {
       fila('Condición', chip(p.clase, ET_CL[p.clase])) +
       fila('Abscisas', p.ini != null ? kfmt(p.ini) + ' – ' + kfmt(p.fin) : 'Sin abscisas') +
       fila('Longitud', p.largo ? fm.format(p.largo) + ' m' : '—') +
-      `<div style="margin-top:6px;font-weight:600">${p.sectores.length > 1 ? 'Frentes de obra' : 'Frente de obra'}</div><ul>${p.sectores.map((s) => `<li>${esc(s.sector || 'Sin nombre')}${s.rt ? ' (' + esc(s.rt) + ')' : ''}: ${esc(etEst(s.estado))}</li>`).join('')}</ul>` +
-      det.map((x) => (x.avance != null ? fila('Avance', esc(x.avance) + ' %') : '') + (x.obsSoc ? fila('Obs. social', esc(x.obsSoc)) : '') + (x.obsAmb ? fila('Obs. ambiental (contratista)', esc(x.obsAmb)) : '')).join('') +
+      `<div style="margin-top:6px;font-weight:600">${SRC === 'contratista' ? (p.sectores.length > 1 ? 'Frentes de obra (contratista)' : 'Frente de obra (contratista)') : (p.sectores.length > 1 ? 'Sectores de la matriz de interventoría' : 'Sector de la matriz de interventoría')}</div><ul>${p.sectores.map((s) => `<li>${esc(s.sector || 'Sin nombre')}${s.rt ? ' (' + esc(s.rt) + ')' : ''}: ${esc(etEst(s.estado))}</li>`).join('')}</ul>` +
+      det.map((x) => (x.avance != null ? fila('Avance', esc(x.avance) + ' %') : '') + (x.restriccion ? fila('Restricción', esc(x.restriccion)) : '') + (x.accion ? fila('Acción', esc(x.accion)) : '') +
+        (x.responsable ? fila('Responsable', esc(x.responsable)) : '') + (x.fcomp ? fila('Compromiso', esc(x.fcomp)) : '') +
+        (x.obsSoc ? fila(SRC === 'contratista' ? 'Obs. social' : 'Obs. social / predial', esc(x.obsSoc)) : '') + (x.obsAmb ? fila(SRC === 'contratista' ? 'Obs. ambiental (contratista)' : 'Obs. ambiental (matriz)', esc(x.obsAmb)) : '')).join('') +
       (p.permisos.length ? '<div style="margin-top:6px;font-weight:600">Permisos que restringen</div>' + listaPermisos(p.permisos) : (p.sinHoja ? '<div style="margin-top:6px">Este tramo no tiene hoja de permisos ambientales.</div>' : '<div style="margin-top:6px">Ningún permiso ambiental pendiente o vencido aquí.</div>')) +
       (p.avisos.length ? '<div style="margin-top:6px;font-weight:600">Avisos</div>' + listaPermisos(p.avisos) : '') + '</div>';
   }
@@ -660,11 +726,11 @@ window.__CARGA = (async () => {
   }
   const absTxt = (p) => p.ini != null ? `${kfmt(p.ini)} – ${kfmt(p.fin)}` : 'Sin abscisas';
   const chipsAl = (ps) => ps.map((p) => `<span class="cx-chip suave" style="--c:${V(p.alerta === 'vence_30' ? 'aviso' : 'rev_amb')}" title="${esc(p.tipo + ' · ' + p.estado_tramite)}">${esc(p.permiso_id)} · ${esc(ET_AL[p.alerta])}</span>`).join(' ');
-  const sectCelda = (p) => p.sectores.map((s) => s.sector ? `${esc(s.sector)}${s.rt ? ` <span class="sub">${esc(s.rt)}</span>` : ''}` : (s.rt ? esc(s.rt) : '<span class="sub">Frente sin nombre</span>')).join('<br>');
+  const sectCelda = (p) => p.sectores.map((s) => s.sector ? `${esc(s.sector)}${s.rt ? ` <span class="sub">${esc(s.rt)}</span>` : ''}` : (s.rt ? esc(s.rt) : `<span class="sub">${UNIDAD() === 'frente' ? 'Frente' : 'Sector'} sin nombre</span>`)).join('<br>');
   const predCelda = (p) => {
     const varios = p.sectores.length > 1;
     return chip(p.grupo === 'lib' ? 'lib_ok' : p.grupo === 'rev' ? 'rev_ok' : 'bloq', ET_G[p.grupo]) +
-      p.sectores.map((s) => `<div class="sub">${varios ? esc(s.sector || s.rt || 'frente sin nombre') + ': ' : ''}${esc(etEst(s.estado))}${!LIBRES.includes(s.estado) && s.obsSoc ? ' · ' + esc(s.obsSoc) : ''}</div>`).join('');
+      p.sectores.map((s) => `<div class="sub">${varios ? esc(s.sector || s.rt || (UNIDAD() + ' sin nombre')) + ': ' : ''}${esc(etEst(s.estado))}${!LIBRES.includes(s.estado) && (s.restriccion || s.obsSoc) ? ' · ' + esc(s.restriccion || s.obsSoc) : ''}${!LIBRES.includes(s.estado) && s.accion ? ' · Acción: ' + esc(s.accion) : ''}</div>`).join('');
   };
   const ambCelda = (p) => {
     let t;
@@ -691,23 +757,38 @@ window.__CARGA = (async () => {
   function actualizar() { kpis(); dibujarMapa(); barras(); tablas(); }
   selT.addEventListener('change', () => { F.tramo = selT.value; actualizar(); });
   selC.addEventListener('change', () => { F.clase = selC.value; actualizar(); });
-  actualizar();
-  window.__CRUCE = { MATRIZ, PERMISOS, PIEZAS };
+
+  // ---------- fuente predial: contratista o interventoría ----------
+  const selS = $('cx-src');
+  async function usarFuente(src) {
+    SRC = src; selS.value = src; selS.disabled = true;
+    $('cx-fuente').textContent = `Leyendo ${FUENTE_TXT[src]}…`; $('cx-fuente').className = 'cx-fuente';
+    const f = src === 'contratista' ? CONTRATISTA : await cargarMatriz();
+    MATRIZ = f.sectores;
+    const hora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }).replace(/\.$/, '');
+    $('cx-fuente').textContent = f.vivo ? `Estado predial leído en vivo de ${FUENTE_TXT[src]} a las ${hora}.` : `No se pudo leer ${FUENTE_TXT[src]} en este momento; se muestra su corte del ${src === 'contratista' ? CORTE_F : CORTE_M}.`;
+    $('cx-fuente').className = 'cx-fuente ' + (f.vivo ? 'vivo' : 'corte');
+    construirPiezas(); poblarTramos(); actualizar();
+    selS.disabled = false;
+    // Deja la fuente en la dirección, para compartir el enlace con la misma vista.
+    try { const u = new URL(location.href); if (src === 'interventoria') u.searchParams.set('fuente', src); else u.searchParams.delete('fuente'); history.replaceState(null, '', u); } catch (e) {}
+    window.__CRUCE = { SRC, MATRIZ, PERMISOS, PIEZAS };
+  }
+  selS.addEventListener('change', () => usarFuente(selS.value));
+  await usarFuente(SRC);
 })();
 </script>
 
 <script>
 (async () => {
-  const [res, frVivo] = await Promise.all([window.__CARGA, window.__CARGA_FRENTES]), f = document.getElementById('fuente');
+  // Esta línea es la de los permisos; la del estado predial (según la fuente elegida) va dentro del cruce.
+  const res = await window.__CARGA, f = document.getElementById('fuente');
   const hora = new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }).replace(/\.$/, '');
-  if (res.vivo && frVivo) { f.textContent = `Estado predial (hoja FRENTES DE OBRA del contratista) y permisos ambientales («${res.archivo}») leídos en vivo a las ${hora}.`; f.className = 'sitio-fuente vivo'; }
-  else {
-    const faltan = [!frVivo && 'la hoja FRENTES DE OBRA', !res.vivo && 'el archivo de seguimiento de permisos ambientales'].filter(Boolean).join(' ni ');
-    f.textContent = `No se pudo leer ${faltan} en este momento; para ${res.vivo || frVivo ? 'esa parte' : 'ambas'} se muestra el corte del ${CORTE}.`; f.className = 'sitio-fuente corte';
-  }
+  f.textContent = res.vivo ? `Permisos ambientales leídos en vivo del archivo más reciente de la carpeta de seguimiento («${res.archivo}») a las ${hora}.` : `No se pudo leer el archivo de seguimiento de permisos ambientales en este momento; se muestra el corte del ${CORTE}.`;
+  f.className = 'sitio-fuente ' + (res.vivo ? 'vivo' : 'corte');
 })();
 </script>
-<footer class="sitio-pie">Estado predial: hoja «FRENTES DE OBRA 2026» del contratista. Permisos: archivo más reciente de la carpeta SEGUIMIENTO PERMISOS AMBIENTALES. Las dos se leen cada vez que se abre la página (respaldo: corte del 25 de noviembre de 2026). Ejes y abscisado: PROYECTO CICLORUTAS.kmz. Más detalle de los permisos en el <a href="https://dacortesn.github.io/Estado-ambiental-ciclosabana/">tablero de estado ambiental</a>.</footer>
+<footer class="sitio-pie">Estado predial: hoja «FRENTES DE OBRA 2026» del contratista o «MATRIZ RESTRICCIONES» de interventoría, a elegir. Permisos: archivo más reciente de la carpeta SEGUIMIENTO PERMISOS AMBIENTALES. Todas se leen cada vez que se abre la página (respaldo: corte del 25 de noviembre de 2026). Ejes y abscisado: PROYECTO CICLORUTAS.kmz. Más detalle de los permisos en el <a href="https://dacortesn.github.io/Estado-ambiental-ciclosabana/">tablero de estado ambiental</a>.</footer>
 </main>
 </body>
 </html>
